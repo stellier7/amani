@@ -7,13 +7,13 @@ export type WhatsAppOrderItem = {
 
 const DEFAULT_SITE_ORIGIN = "https://amanijoyeria.com";
 
-/** Digits only, with country code (+504 8744-1656). Override with NEXT_PUBLIC_WHATSAPP_NUMBER. */
-const DEFAULT_WHATSAPP_NUMBER = "50487441656";
+/** Amani store WhatsApp — digits only, with country code (+504 8744-1656). */
+const AMANI_WHATSAPP_NUMBER = "50487441656";
 
 export function getWhatsAppNumber(): string {
-  const raw =
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || DEFAULT_WHATSAPP_NUMBER;
-  return raw.replace(/\D/g, "");
+  // Keep the store number in code so a stale Vercel env (e.g. a personal
+  // NEXT_PUBLIC_WHATSAPP_NUMBER) cannot override it in production.
+  return AMANI_WHATSAPP_NUMBER;
 }
 
 /** Direct chat link (optional prefilled greeting). */
